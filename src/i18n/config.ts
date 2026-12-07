@@ -27,14 +27,16 @@ export function readStoredLang(): Lang | null {
 /** Event used by service cards to preselect a service in the contact form. */
 export const SELECT_SERVICE_EVENT = 'ciss:select-service';
 
-export const PHONE_DISPLAY = '+91 84179 81064';
-export const PHONE_HREF = 'tel:+918417981064';
+export const PHONE_DISPLAY = '+91 884-0138730';
+export const PHONE_HREF = 'tel:+918840138730';
+/** International format for structured data. */
+export const PHONE_E164 = '+918840138730';
 export const PUBLIC_EMAIL = 'cisskanpur@gmail.com';
 /** Where the contact form sends inquiries (unchanged from the original site). */
 export const INQUIRY_EMAIL = 'ayushs704@gmail.com';
 
 /** WhatsApp number in international format, digits only. */
-export const WHATSAPP_NUMBER = '918417981064';
+export const WHATSAPP_NUMBER = '918840138730';
 
 export function whatsappHref(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

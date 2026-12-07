@@ -1,5 +1,5 @@
 import { dictionaries, type Lang } from '@/i18n/dictionaries';
-import { LANG_PATH, PHONE_DISPLAY, PUBLIC_EMAIL, SITE_URL } from '@/i18n/config';
+import { LANG_PATH, PHONE_E164, PUBLIC_EMAIL, SITE_URL } from '@/i18n/config';
 
 const BUSINESS_ID = `${SITE_URL}/#business`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -13,7 +13,7 @@ export default function JsonLd({ lang }: { lang: Lang }) {
   const en = dictionaries.en;
   const pageUrl = lang === 'en' ? SITE_URL : `${SITE_URL}${LANG_PATH[lang]}`;
   const inLanguage = lang === 'hi' ? 'hi-IN' : 'en-IN';
-  const telephone = PHONE_DISPLAY.replace(/\s/g, '');
+  const telephone = PHONE_E164;
 
   const business = {
     '@type': ['LocalBusiness', 'ProfessionalService'],
@@ -87,7 +87,6 @@ export default function JsonLd({ lang }: { lang: Lang }) {
         },
       })),
     },
-    sameAs: ['https://www.facebook.com/cisskanpur', 'https://instagram.com/cisskanpur'],
   };
 
   const graph = {
