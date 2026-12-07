@@ -1,19 +1,29 @@
-import type { Metadata } from "next";
-import { Montserrat, Roboto } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  display: "swap",
 });
 
-const roboto = Roboto({
-  variable: "--font-roboto",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+// Inter has no Devanagari glyphs, so Hindi text falls through to this font.
+const devanagari = Noto_Sans_Devanagari({
+  variable: "--font-devanagari",
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
+
+// Runs before first paint: enables reveal animations, sets <html lang>, and
+// sends returning visitors who chose Hindi from "/" straight to "/hi".
+const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var p=location.pathname;var hi=p==='/hi'||p.indexOf('/hi/')===0;d.lang=hi?'hi':'en';if(p==='/'&&localStorage.getItem('ciss-lang')==='hi'){location.replace('/hi'+location.hash);}}catch(e){}})();`;
+
+export const viewport: Viewport = {
+  themeColor: "#f6f6f3",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cisskanpur.vercel.app"),
@@ -39,9 +49,6 @@ export const metadata: Metadata = {
     email: false,
     address: false,
     telephone: false,
-  },
-  alternates: {
-    canonical: "/",
   },
   openGraph: {
     title: "Civil Industrial Security Services (CISS) Kanpur",
@@ -84,12 +91,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${devanagari.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <meta name="google-site-verification" content="ysvLfo78wGtT_a5QiZouJ83_gU3DFz2UqNEoZgT96T4" />
       </head>
-      <body className={`${montserrat.variable} ${roboto.variable}`}>
+      <body>
         <JsonLd />
         {children}
       </body>

@@ -1,25 +1,13 @@
-import Carousel from '@/components/Carousel';
-import ScrollReveal from '@/components/ScrollReveal';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import Hero from '@/components/sections/Hero';
-import Services from '@/components/sections/Services';
-import WhyUs from '@/components/sections/WhyUs';
-import About from '@/components/sections/About';
-import Contact from '@/components/sections/Contact';
+import type { Metadata } from 'next';
+import HomePage from '@/components/HomePage';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+    languages: { 'en-IN': '/', 'hi-IN': '/hi', 'x-default': '/' },
+  },
+};
 
 export default function Home() {
-  return (
-    <>
-      <ScrollReveal />
-      <Navbar />
-      <Hero />
-      <Carousel />
-      <Services />
-      <WhyUs />
-      <About />
-      <Contact />
-      <Footer />
-    </>
-  );
+  return <HomePage lang="en" />;
 }

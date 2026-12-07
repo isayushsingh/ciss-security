@@ -1,35 +1,91 @@
-export default function Footer() {
+import Image from 'next/image';
+import { Phone } from 'lucide-react';
+import type { Dict, Lang } from '@/i18n/dictionaries';
+import { PHONE_DISPLAY, PHONE_HREF, PUBLIC_EMAIL, whatsappHref } from '@/i18n/config';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
+import LangLink from '@/components/ui/LangLink';
+
+type Props = {
+  t: Dict['footer'];
+  nav: Dict['nav'];
+  cta: Dict['cta'];
+  whatsapp: Dict['whatsapp'];
+  address: string[];
+  lang: Lang;
+};
+
+export default function Footer({ t, nav, cta, whatsapp, address, lang }: Props) {
   return (
-    <footer>
-      <div className="container" style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '40px'}}>
-          <div style={{maxWidth: '300px'}}>
-              <h4 style={{marginBottom: '20px'}}>CISS KANPUR</h4>
-              <p style={{fontSize: '0.9rem'}}>
-                  Professional security solutions for a safer tomorrow. Licensed, trained, and trusted.
-              </p>
-          </div>
-          
+    <footer className="footer">
+      <div className="container">
+        <div className="cta-band" data-reveal>
           <div>
-              <h4 style={{marginBottom: '20px', fontSize: '1.1rem'}}>Quick Links</h4>
-              <ul style={{display: 'flex', flexDirection: 'column', gap: '10px'}}>
-                  <li><a href="#home">Home</a></li>
-                  <li><a href="#about">About Us</a></li>
-                  <li><a href="#services">Services</a></li>
-                  <li><a href="#contact">Contact</a></li>
-              </ul>
+            <h2>{cta.title}</h2>
+            <p>{cta.text}</p>
+          </div>
+          <div className="cta-band__actions">
+            <a href={PHONE_HREF} className="btn btn--light btn--lg">
+              <Phone aria-hidden="true" />
+              {cta.call}
+            </a>
+            <a
+              href={whatsappHref(whatsapp.message)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--whatsapp btn--lg"
+            >
+              <WhatsAppIcon />
+              {whatsapp.label}
+            </a>
+          </div>
+        </div>
+
+        <div className="footer__grid">
+          <div className="footer__brand">
+            <Image src="/assets/logo.avif" alt="Civil Industrial Security Services" width={1063} height={392} />
+            <p>{t.tagline}</p>
           </div>
 
           <div>
-              <h4 style={{marginBottom: '20px', fontSize: '1.1rem'}}>Legal</h4>
-              <ul style={{display: 'flex', flexDirection: 'column', gap: '10px'}}>
-                  <li><a href="#">Privacy Policy</a></li>
-                  <li><a href="#">Terms of Service</a></li>
-                  <li><a href="#">Guard Licensing</a></li>
-              </ul>
+            <h3 className="footer__title">{t.navTitle}</h3>
+            <ul className="footer__links">
+              {nav.links.map((l) => (
+                <li key={l.id}>
+                  <a href={`#${l.id}`}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
           </div>
-      </div>
-      <div style={{textAlign: 'center', marginTop: '60px', paddingTop: '20px', borderTop: '1px solid var(--color-border)', width: '100%', color: 'var(--color-text-secondary)', fontSize: '0.8rem'}}>
-          &copy; {new Date().getFullYear()} Civil Industrial Security Services Kanpur. All Rights Reserved.
+
+          <div>
+            <h3 className="footer__title">{t.contactTitle}</h3>
+            <ul className="footer__links">
+              <li><a href={PHONE_HREF}>{PHONE_DISPLAY}</a></li>
+              <li>
+                <a href={whatsappHref(whatsapp.message)} target="_blank" rel="noopener noreferrer">
+                  {whatsapp.short}
+                </a>
+              </li>
+              <li><a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a></li>
+              <li className="footer__muted">{address[1]}</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="footer__title">{t.languageTitle}</h3>
+            <div className="footer__langs">
+              <LangLink to="en" current={lang === 'en'} className="footer__lang">English</LangLink>
+              <LangLink to="hi" current={lang === 'hi'} className="footer__lang">हिन्दी</LangLink>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer__bottom">
+          <span>
+            &copy; {new Date().getFullYear()} {t.company}. {t.rights}
+          </span>
+          <span>PSARA · PF · ESI</span>
+        </div>
       </div>
     </footer>
   );

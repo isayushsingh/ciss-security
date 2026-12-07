@@ -1,51 +1,35 @@
-export default function WhyUs() {
+import Image from 'next/image';
+import type { Dict } from '@/i18n/dictionaries';
+
+export default function WhyUs({ t }: { t: Dict['why'] }) {
   return (
-    <section id="why-us" style={{background: 'var(--color-bg-tertiary)'}}>
-      <div className="container">
-          <h2>Why <span>CISS</span> Stands Apart</h2>
-          <div className="features-split-layout">
-              <div className="feature-image-container">
-                    <img src="/assets/security_team_placeholder.jpg" alt="Security Team" style={{opacity: 0.6}} />
-              </div>
-              <div className="features-grid">
-                  <div className="feature-item">
-                      <h3>Ex-Defense Leadership</h3>
-                      <p>
-                          Founded and led by <strong>Mr. S.P. Singh Rawat</strong> (Ex-Indian Navy), we bring military-grade discipline.
-                      </p>
-                      <a href="#about" className="feature-link">
-                          Learn More <i className="fas fa-arrow-right"></i>
-                      </a>
-                  </div>
-                  <div className="feature-item">
-                      <h3>Rigorous Vetting</h3>
-                      <p>
-                          Extensive background checks, police verification, and physical fitness tests.
-                      </p>
-                      <a href="#about" className="feature-link">
-                          Learn More <i className="fas fa-arrow-right"></i>
-                      </a>
-                  </div>
-                  <div className="feature-item">
-                      <h3>24/7 Rapid Support</h3>
-                      <p>
-                          Round-the-clock control room monitoring and Quick Response Team (QRT) standby serving you anytime.
-                      </p>
-                      <a href="#contact" className="feature-link">
-                          Learn More <i className="fas fa-arrow-right"></i>
-                      </a>
-                  </div>
-                  <div className="feature-item">
-                      <h3>100% Compliance</h3>
-                      <p>
-                          Fully licensed (PSARA), ensuring all legal compliances (PF, ESI) for hassle-free operations.
-                      </p>
-                      <a href="#about" className="feature-link">
-                          Learn More <i className="fas fa-arrow-right"></i>
-                      </a>
-                  </div>
-              </div>
+    <section id="why-us" className="section section--dark">
+      <div className="container why">
+        <div className="why__media" data-reveal>
+          <Image src="/gallery/19.png" alt={t.imageAlt} fill sizes="(max-width: 960px) 90vw, 540px" />
+          <span className="why__tag">
+            <span className="live-dot" aria-hidden="true" />
+            {t.imageTag}
+          </span>
+        </div>
+
+        <div className="why__content">
+          <div className="section-head" data-reveal>
+            <p className="eyebrow">{t.eyebrow}</p>
+            <h2>{t.title}</h2>
           </div>
+          <ol className="why__list">
+            {t.items.map((item, i) => (
+              <li key={item.title} className="why__item" data-reveal>
+                <span className="why__num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
