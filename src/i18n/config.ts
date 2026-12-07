@@ -1,5 +1,8 @@
 import type { Lang } from './dictionaries';
 
+/** Public site address. Change this one value when moving to a custom domain. */
+export const SITE_URL = 'https://cisskanpur.vercel.app';
+
 export const LANG_STORAGE_KEY = 'ciss-lang';
 
 export const LANG_PATH: Record<Lang, string> = { en: '/', hi: '/hi' };

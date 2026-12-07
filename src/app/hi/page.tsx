@@ -16,9 +16,16 @@ export const metadata: Metadata = {
     description: meta.description,
     url: '/hi',
     siteName: 'CISS Kanpur',
-    images: [{ url: '/assets/header.jpg', width: 1024, height: 576, alt: 'CISS Security Guards' }],
+    images: [{ url: '/assets/header.jpg', width: 1024, height: 576, alt: 'CISS सिक्योरिटी गार्ड, कानपुर' }],
     locale: 'hi_IN',
+    alternateLocale: ['en_IN'],
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: meta.title,
+    description: meta.description,
+    images: ['/assets/header.jpg'],
   },
 };
 

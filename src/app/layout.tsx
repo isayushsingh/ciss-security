@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
-import JsonLd from "@/components/JsonLd";
+import { dictionaries } from "@/i18n/dictionaries";
+import { SITE_URL } from "@/i18n/config";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -25,51 +26,60 @@ export const viewport: Viewport = {
   themeColor: "#f6f6f3",
 };
 
+const { meta } = dictionaries.en;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cisskanpur.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Civil Industrial Security Services (CISS) Kanpur",
+    default: meta.title,
     template: "%s | CISS Kanpur",
   },
-  description:
-    "Leading security guard services in Kanpur offering armed guards, VIP protection, industrial security, and event management. Trusted by 100+ clients since 2004.",
+  description: meta.description,
+  applicationName: "CISS Kanpur",
   keywords: [
-    "security guards kanpur",
-    "armed security services",
-    "industrial security agency",
-    "VIP protection kanpur",
-    "CISS security",
-    "private security company uttar pradesh",
-    "security agency near me",
+    "security guard services in Kanpur",
+    "security agency in Kanpur",
+    "security guards Kanpur",
+    "PSARA licensed security agency",
+    "armed security guards Kanpur",
+    "lady security guards Kanpur",
+    "bouncers in Kanpur",
+    "industrial security Kanpur",
+    "security company Kidwai Nagar",
+    "private security agency Uttar Pradesh",
+    "सिक्योरिटी गार्ड कानपुर",
+    "सुरक्षा एजेंसी कानपुर",
   ],
-  authors: [{ name: "CISS Kanpur" }],
-  creator: "CISS Kanpur",
-  publisher: "CISS Kanpur",
+  authors: [{ name: "Civil Industrial Security Services" }],
+  creator: "Civil Industrial Security Services",
+  publisher: "Civil Industrial Security Services",
+  category: "business",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   openGraph: {
-    title: "Civil Industrial Security Services (CISS) Kanpur",
-    description: "Uncompromising security solutions led by Ex-Defense personnel. Armed guards, industrial safety, and VIP protection.",
-    url: "https://cisskanpur.vercel.app",
+    title: meta.title,
+    description: meta.description,
+    url: SITE_URL,
     siteName: "CISS Kanpur",
     images: [
       {
         url: "/assets/header.jpg",
         width: 1024,
         height: 576,
-        alt: "CISS Security Guards",
+        alt: "CISS security guards, Kanpur",
       },
     ],
     locale: "en_IN",
+    alternateLocale: ["hi_IN"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CISS Kanpur - Premier Security Services",
-    description: "Elite security personnel and industrial surveillance in Kanpur.",
+    title: meta.title,
+    description: meta.description,
     images: ["/assets/header.jpg"],
   },
   robots: {
@@ -82,6 +92,13 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
+  },
+  // Location hints for search engines.
+  other: {
+    "geo.region": "IN-UP",
+    "geo.placename": "Kanpur",
+    "geo.position": "26.427924;80.324010",
+    ICBM: "26.427924, 80.324010",
   },
 };
 
@@ -97,7 +114,6 @@ export default function RootLayout({
         <meta name="google-site-verification" content="ysvLfo78wGtT_a5QiZouJ83_gU3DFz2UqNEoZgT96T4" />
       </head>
       <body>
-        <JsonLd />
         {children}
       </body>
     </html>

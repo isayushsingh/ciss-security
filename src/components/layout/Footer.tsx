@@ -8,13 +8,14 @@ import LangLink from '@/components/ui/LangLink';
 type Props = {
   t: Dict['footer'];
   nav: Dict['nav'];
+  faqLabel: string;
   cta: Dict['cta'];
   whatsapp: Dict['whatsapp'];
   address: string[];
   lang: Lang;
 };
 
-export default function Footer({ t, nav, cta, whatsapp, address, lang }: Props) {
+export default function Footer({ t, nav, faqLabel, cta, whatsapp, address, lang }: Props) {
   return (
     <footer className="footer">
       <div className="container">
@@ -54,6 +55,9 @@ export default function Footer({ t, nav, cta, whatsapp, address, lang }: Props) 
                   <a href={`#${l.id}`}>{l.label}</a>
                 </li>
               ))}
+              <li>
+                <a href="#faq">{faqLabel}</a>
+              </li>
             </ul>
           </div>
 

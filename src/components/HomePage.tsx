@@ -13,6 +13,8 @@ import WhyUs from '@/components/sections/WhyUs';
 import Process from '@/components/sections/Process';
 import About from '@/components/sections/About';
 import Contact from '@/components/sections/Contact';
+import Faq from '@/components/sections/Faq';
+import JsonLd from '@/components/JsonLd';
 
 export default function HomePage({ lang }: { lang: Lang }) {
   const t = dictionaries[lang];
@@ -22,6 +24,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <a href="#main" className="skip-link">
         {lang === 'hi' ? 'मुख्य सामग्री पर जाएँ' : 'Skip to content'}
       </a>
+      <JsonLd lang={lang} />
       <Reveal />
       <LanguageGate lang={lang} />
       <Navbar t={t.nav} lang={lang} />
@@ -33,10 +36,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <WhyUs t={t.why} />
         <Process t={t.process} />
         <About t={t.about} />
+        <Faq t={t.faq} />
         <Contact t={t.contact} services={t.services.items} whatsapp={t.whatsapp} />
       </main>
 
-      <Footer t={t.footer} nav={t.nav} cta={t.cta} whatsapp={t.whatsapp} address={t.contact.address} lang={lang} />
+      <Footer t={t.footer} nav={t.nav} faqLabel={t.faq.eyebrow} cta={t.cta} whatsapp={t.whatsapp} address={t.contact.address} lang={lang} />
 
       <div className="fabs">
         <a

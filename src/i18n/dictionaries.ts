@@ -4,9 +4,9 @@ export type ServiceCategory = 'business' | 'community' | 'events' | 'special';
 
 const en = {
   meta: {
-    title: 'Civil Industrial Security Services (CISS) Kanpur',
+    title: 'Security Guard Services in Kanpur | CISS – PSARA Licensed Agency',
     description:
-      'Leading security guard services in Kanpur offering armed guards, VIP protection, industrial security, and event management. Trusted by 100+ clients since 2004.',
+      'PSARA-licensed security agency in Kanpur since 2004. Police-verified security guards, armed guards, lady guards, bouncers and industrial security. Call +91 84179 81064.',
   },
 
   nav: {
@@ -28,7 +28,7 @@ const en = {
   hero: {
     badge: 'PSARA licensed · Serving Kanpur since 2004',
     titleAccent: 'Uncompromising',
-    titleRest: 'security for a complex world.',
+    titleRest: 'security guards in Kanpur.',
     sub: 'Elite security personnel, armed protection and industrial surveillance — trusted by Kanpur’s leading businesses and residential estates for over two decades.',
     primary: 'Get a free assessment',
     secondary: 'Explore services',
@@ -48,7 +48,7 @@ const en = {
     eyebrow: 'Services',
     title: 'Protection for every kind of premises',
     intro:
-      'We don’t just provide guards — we provide peace of mind. Every deployment is tailored to your site and its risks.',
+      'We don’t just provide guards — we provide peace of mind. Trusted security services across Kanpur, with every deployment tailored to your site and its risks.',
     tabs: {
       all: 'All',
       business: 'Business',
@@ -138,6 +138,19 @@ const en = {
     founderRole: 'Founder · Ex-Indian Navy',
   },
 
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Questions clients ask us',
+    items: [
+      { q: 'Is CISS a licensed security agency?', a: 'Yes. Civil Industrial Security Services is licensed under the Private Security Agencies (Regulation) Act (PSARA), and we handle all statutory compliances, including PF and ESI, for every guard we deploy.' },
+      { q: 'Where do you provide security guards?', a: 'Our head office is in Kidwai Nagar, Kanpur. We provide security guards for factories, offices, banks, hotels, schools, residential societies and events across Kanpur and Uttar Pradesh.' },
+      { q: 'How are your guards verified and trained?', a: 'Every guard goes through background checks, police verification and physical fitness tests before deployment. Our leadership is ex-defence, so discipline and training follow military standards.' },
+      { q: 'Do you provide armed guards, lady guards and bouncers?', a: 'Yes. Along with unarmed guards, we provide armed guards, specially trained women security guards, bouncers and VIP protection, cash van security and ex-servicemen supervisors.' },
+      { q: 'How do I get a quote for security guards in Kanpur?', a: 'Call or WhatsApp us on +91 84179 81064, or send your requirement through the form on this page. We start with a free site assessment and then share a tailored plan with the number of guards, shifts and posts.' },
+      { q: 'Are you available for urgent requirements?', a: 'Yes. Our control room works 24/7, and a Quick Response Team is on standby for urgent and short-notice requirements.' },
+    ],
+  },
+
   cta: {
     title: 'Need security in place quickly?',
     text: 'Talk to our team today. We’re available 24/7 for urgent requirements.',
@@ -199,9 +212,9 @@ export type Dict = typeof en;
 
 const hi: Dict = {
   meta: {
-    title: 'सिविल इंडस्ट्रियल सिक्योरिटी सर्विसेज़ (CISS) कानपुर',
+    title: 'कानपुर में सिक्योरिटी गार्ड सेवाएँ | CISS – PSARA लाइसेंस प्राप्त एजेंसी',
     description:
-      'कानपुर में भरोसेमंद सिक्योरिटी गार्ड सेवाएँ — सशस्त्र गार्ड, वीआईपी सुरक्षा, औद्योगिक सुरक्षा और इवेंट सुरक्षा। 2004 से 100+ ग्राहकों का भरोसा।',
+      'कानपुर में 2004 से PSARA लाइसेंस प्राप्त सुरक्षा एजेंसी। पुलिस सत्यापित सिक्योरिटी गार्ड, सशस्त्र गार्ड, महिला गार्ड, बाउंसर और औद्योगिक सुरक्षा। कॉल करें +91 84179 81064।',
   },
 
   nav: {
@@ -222,8 +235,8 @@ const hi: Dict = {
 
   hero: {
     badge: 'PSARA लाइसेंस प्राप्त · 2004 से कानपुर की सेवा में',
-    titleAccent: 'बेजोड़ सुरक्षा,',
-    titleRest: 'हर चुनौती के लिए।',
+    titleAccent: 'कानपुर में',
+    titleRest: 'बेजोड़ सिक्योरिटी गार्ड सेवाएँ।',
     sub: 'अनुभवी सुरक्षा कर्मी, सशस्त्र सुरक्षा और औद्योगिक निगरानी — बीस वर्षों से अधिक समय से कानपुर के प्रमुख व्यवसायों और आवासीय परिसरों का भरोसा।',
     primary: 'निःशुल्क मूल्यांकन पाएँ',
     secondary: 'सेवाएँ देखें',
@@ -243,7 +256,7 @@ const hi: Dict = {
     eyebrow: 'सेवाएँ',
     title: 'हर तरह के परिसर के लिए सुरक्षा',
     intro:
-      'हम सिर्फ़ गार्ड नहीं देते — हम निश्चिंतता देते हैं। हर तैनाती आपके परिसर और उसके जोखिमों के अनुसार तैयार की जाती है।',
+      'हम सिर्फ़ गार्ड नहीं देते — हम निश्चिंतता देते हैं। पूरे कानपुर में भरोसेमंद सुरक्षा सेवाएँ, हर तैनाती आपके परिसर और उसके जोखिमों के अनुसार।',
     tabs: {
       all: 'सभी',
       business: 'व्यवसाय',
@@ -331,6 +344,19 @@ const hi: Dict = {
     imageAlt: 'CISS के चार गार्डों की टीम',
     founderName: 'श्री एस.पी. सिंह रावत',
     founderRole: 'संस्थापक · पूर्व भारतीय नौसेना',
+  },
+
+  faq: {
+    eyebrow: 'सामान्य प्रश्न',
+    title: 'ग्राहक हमसे अक्सर पूछते हैं',
+    items: [
+      { q: 'क्या CISS लाइसेंस प्राप्त सुरक्षा एजेंसी है?', a: 'हाँ। सिविल इंडस्ट्रियल सिक्योरिटी सर्विसेज़ प्राइवेट सिक्योरिटी एजेंसीज़ (रेगुलेशन) एक्ट (PSARA) के तहत लाइसेंस प्राप्त है, और हम तैनात हर गार्ड के लिए PF और ESI सहित सभी वैधानिक अनुपालन सँभालते हैं।' },
+      { q: 'आप किन जगहों पर सिक्योरिटी गार्ड उपलब्ध कराते हैं?', a: 'हमारा मुख्य कार्यालय किदवई नगर, कानपुर में है। हम कानपुर और उत्तर प्रदेश में फ़ैक्टरियों, दफ़्तरों, बैंकों, होटलों, स्कूलों, आवासीय सोसाइटियों और आयोजनों के लिए सिक्योरिटी गार्ड उपलब्ध कराते हैं।' },
+      { q: 'आपके गार्डों की जाँच और प्रशिक्षण कैसे होता है?', a: 'तैनाती से पहले हर गार्ड की पृष्ठभूमि जाँच, पुलिस सत्यापन और शारीरिक फ़िटनेस परीक्षण होता है। हमारा नेतृत्व पूर्व-सैन्य है, इसलिए अनुशासन और प्रशिक्षण सैन्य मानकों पर आधारित हैं।' },
+      { q: 'क्या आप सशस्त्र गार्ड, महिला गार्ड और बाउंसर देते हैं?', a: 'हाँ। निहत्थे गार्डों के साथ हम सशस्त्र गार्ड, विशेष रूप से प्रशिक्षित महिला सुरक्षा गार्ड, बाउंसर और वीआईपी सुरक्षा, कैश वैन सुरक्षा और पूर्व-सैनिक सुपरवाइज़र भी उपलब्ध कराते हैं।' },
+      { q: 'कानपुर में सिक्योरिटी गार्ड का कोटेशन कैसे पाएँ?', a: 'हमें +91 84179 81064 पर कॉल या WhatsApp करें, या इसी पेज के फ़ॉर्म से अपनी आवश्यकता भेजें। हम निःशुल्क साइट मूल्यांकन से शुरुआत करते हैं और फिर गार्डों की संख्या, शिफ़्ट और पोस्ट के साथ एक अनुकूल योजना देते हैं।' },
+      { q: 'क्या आप ज़रूरी आवश्यकताओं के लिए उपलब्ध हैं?', a: 'हाँ। हमारा कंट्रोल रूम 24/7 काम करता है, और ज़रूरी व कम समय की आवश्यकताओं के लिए क्विक रिस्पॉन्स टीम हमेशा तैयार रहती है।' },
+    ],
   },
 
   cta: {

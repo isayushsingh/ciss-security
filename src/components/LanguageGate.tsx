@@ -22,7 +22,8 @@ export default function LanguageGate({ lang }: { lang: Lang }) {
 
   // Only first-time visitors (no saved choice) see the picker.
   useEffect(() => {
-    if (readStoredLang()) return;
+    // Skip returning visitors and search-engine crawlers (an overlay on load can hurt rankings).
+    if (readStoredLang() || /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
     const timer = window.setTimeout(() => setOpen(true), 350);
     return () => window.clearTimeout(timer);
   }, []);
