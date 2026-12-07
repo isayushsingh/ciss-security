@@ -6,7 +6,7 @@ export default function Services() {
       <div className="container">
           <h2>Our <span>Premium</span> Security Services</h2>
           <p style={{maxWidth: '700px', marginBottom: '40px'}}>
-              We don't just provide guards; we provide peace of mind. Our personnel are rigorously trained to ensure comprehensive protection.
+              We don&apos;t just provide guards; we provide peace of mind. Our personnel are rigorously trained to ensure comprehensive protection.
           </p>
 
           <div className="bento-grid">

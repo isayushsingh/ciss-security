@@ -5,8 +5,7 @@ export default function WhyUs() {
           <h2>Why <span>CISS</span> Stands Apart</h2>
           <div className="features-split-layout">
               <div className="feature-image-container">
-                    {/* Placeholder for future image */}
-                    <img src="/assets/security_team_placeholder.jpg" alt="Security Team" style={{opacity: 0.6}} onError={(e) => e.currentTarget.style.display = 'none'} />
+                    <img src="/assets/security_team_placeholder.jpg" alt="Security Team" style={{opacity: 0.6}} />
               </div>
               <div className="features-grid">
                   <div className="feature-item">

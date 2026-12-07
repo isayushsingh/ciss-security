@@ -3,16 +3,16 @@ export default function JsonLd() {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     name: 'Civil Industrial Security Services (CISS)',
-    image: 'https://cisskanpur.vercel.app/og-image.jpg', // Placeholder
+    image: 'https://cisskanpur.vercel.app/assets/header.jpg',
     '@id': 'https://cisskanpur.vercel.app',
     url: 'https://cisskanpur.vercel.app',
-    telephone: '+91-8417981064', // Placeholder
+    telephone: '+91-8417981064',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Hargovind Niwas, 128/558, K-Block, Kidwai Nagar', // Placeholder
+      streetAddress: 'Hargovind Niwas, 128/558, K-Block, Kidwai Nagar',
       addressLocality: 'Kanpur',
       addressRegion: 'UP',
-      postalCode: '208001',
+      postalCode: '208011',
       addressCountry: 'IN',
     },
     geo: {

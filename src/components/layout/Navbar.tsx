@@ -29,12 +29,14 @@ export default function Navbar() {
   return (
     <header className={scrolled ? 'scrolled' : ''}>
       <nav className="container">
-        <div className="logo cursor-pointer" onClick={() => scrollToSection('home')}>
+        <a href="#home" className="logo" onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}>
              <img src="/assets/logo.avif" alt="CISS Logo" style={{height: '50px'}} />
-        </div>
+        </a>
         <button 
           className="nav-toggle" 
-          aria-label="Open menu" 
+          aria-label={isNavOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isNavOpen}
+          aria-controls="nav-menu"
           onClick={toggleNav}
         >
           <i className={`fas ${isNavOpen ? 'fa-times' : 'fa-bars'}`}></i>

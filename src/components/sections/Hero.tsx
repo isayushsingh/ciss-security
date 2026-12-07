@@ -17,7 +17,7 @@ export default function Hero() {
               </h1>
               <p>
                   Civil Industrial Security Services (CISS) provides elite security personnel, 
-                  armed protection, and industrial surveillance. Trusted by Kanpur's leading 
+                  armed protection, and industrial surveillance. Trusted by Kanpur&apos;s leading 
                   businesses and residential estates for over two decades.
               </p>
               <div className="hero-buttons">

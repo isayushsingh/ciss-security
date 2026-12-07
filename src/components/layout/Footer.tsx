@@ -29,7 +29,7 @@ export default function Footer() {
           </div>
       </div>
       <div style={{textAlign: 'center', marginTop: '60px', paddingTop: '20px', borderTop: '1px solid var(--color-border)', width: '100%', color: 'var(--color-text-secondary)', fontSize: '0.8rem'}}>
-          &copy; 2025 Civil Industrial Security Services Kanpur. All Rights Reserved.
+          &copy; {new Date().getFullYear()} Civil Industrial Security Services Kanpur. All Rights Reserved.
       </div>
     </footer>
   );

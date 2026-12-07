@@ -42,11 +42,11 @@ const CAROUSEL_ITEMS: CarouselItemData[] = [
     width: 'normal',
   },
   {
-      src: '/gallery/6.png',
-      title: 'Rapid Response',
-      subtitle: 'Immediate action mobile units.',
-      width: 'wide',
-    },
+    src: '/gallery/6.png',
+    title: 'Rapid Response',
+    subtitle: 'Immediate action mobile units.',
+    width: 'wide',
+  },
 ];
 
 export default function Carousel() {
@@ -61,47 +61,81 @@ export default function Carousel() {
 
     let animationFrameId: number;
     // Speed: pixels per frame. 0.5 is slow and smooth.
-    const scrollSpeed = 0.5; 
+    const scrollSpeed = 0.5;
+    // Track position as a float: browsers may round scrollLeft, so adding 0.5
+    // directly to it can stall the animation.
+    let position = container.scrollLeft;
 
     const scroll = () => {
-      if (!isPaused) {
-        if (container.scrollLeft >= container.scrollWidth / 2) {
-           // Reset to start for infinite loop effect (assuming we double the content)
-           container.scrollLeft = 0;
-        } else {
-           container.scrollLeft += scrollSpeed;
-        }
+      // Width of one copy of the items (content is rendered three times).
+      const first = container.children[0] as HTMLElement | undefined;
+      const firstOfSecondCopy = container.children[CAROUSEL_ITEMS.length] as HTMLElement | undefined;
+      const loopWidth = first && firstOfSecondCopy ? firstOfSecondCopy.offsetLeft - first.offsetLeft : 0;
+
+      // Pick up any manual scrolling by the user.
+      if (Math.abs(container.scrollLeft - position) > 1) {
+        position = container.scrollLeft;
       }
+
+      position += scrollSpeed;
+      if (loopWidth > 0 && position >= loopWidth) {
+        // Jump back exactly one copy so the loop is seamless.
+        position -= loopWidth;
+      }
+      container.scrollLeft = position;
+
       animationFrameId = requestAnimationFrame(scroll);
     };
 
-    animationFrameId = requestAnimationFrame(scroll);
+    if (!isPaused) {
+      animationFrameId = requestAnimationFrame(scroll);
+    }
 
     return () => cancelAnimationFrame(animationFrameId);
   }, [isPaused]);
 
-  const openModal = (index: number) => {
-    setSelectedImageIndex(index);
-    document.body.style.overflow = 'hidden'; // Prevent background scrolling
-  };
+  const isModalOpen = selectedImageIndex !== null;
 
-  const closeModal = () => {
-    setSelectedImageIndex(null);
-    document.body.style.overflow = 'auto';
-  };
+  const showNext = () =>
+    setSelectedImageIndex((prev) => (prev !== null ? (prev + 1) % CAROUSEL_ITEMS.length : 0));
+
+  const showPrev = () =>
+    setSelectedImageIndex((prev) =>
+      prev !== null ? (prev - 1 + CAROUSEL_ITEMS.length) % CAROUSEL_ITEMS.length : 0
+    );
+
+  // Lock background scroll and enable keyboard controls while the lightbox is open.
+  useEffect(() => {
+    if (!isModalOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedImageIndex(null);
+      else if (e.key === 'ArrowRight') showNext();
+      else if (e.key === 'ArrowLeft') showPrev();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isModalOpen]);
+
+  const openModal = (index: number) => setSelectedImageIndex(index);
+
+  const closeModal = () => setSelectedImageIndex(null);
 
   const nextImage = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (selectedImageIndex !== null) {
-      setSelectedImageIndex((prev) => (prev !== null ? (prev + 1) % CAROUSEL_ITEMS.length : 0));
-    }
+    showNext();
   };
 
   const prevImage = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (selectedImageIndex !== null) {
-      setSelectedImageIndex((prev) => (prev !== null ? (prev - 1 + CAROUSEL_ITEMS.length) % CAROUSEL_ITEMS.length : 0));
-    }
+    showPrev();
   };
 
   return (
@@ -140,12 +174,12 @@ export default function Carousel() {
       {/* Lightbox Modal */}
       {selectedImageIndex !== null && (
         <div className="lightbox-modal" onClick={closeModal}>
-          <button className="lightbox-close" onClick={closeModal}>
+          <button className="lightbox-close" onClick={closeModal} aria-label="Close">
             <i className="fas fa-times"></i>
           </button>
           
           <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-            <button className="lightbox-nav prev" onClick={prevImage}>
+            <button className="lightbox-nav prev" onClick={prevImage} aria-label="Previous image">
               <i className="fas fa-chevron-left"></i>
             </button>
             
@@ -154,7 +188,7 @@ export default function Carousel() {
               alt={CAROUSEL_ITEMS[selectedImageIndex].title}
             />
             
-            <button className="lightbox-nav next" onClick={nextImage}>
+            <button className="lightbox-nav next" onClick={nextImage} aria-label="Next image">
                <i className="fas fa-chevron-right"></i>
             </button>
           </div>

@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import { Montserrat, Roboto } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
-/* eslint-disable @next/next/no-css-tags */
-
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const roboto = Roboto({
@@ -52,9 +50,9 @@ export const metadata: Metadata = {
     siteName: "CISS Kanpur",
     images: [
       {
-        url: "/og-image.jpg", // We should probably add an OG image later, but this is a placeholder
-        width: 1200,
-        height: 630,
+        url: "/assets/header.jpg",
+        width: 1024,
+        height: 576,
         alt: "CISS Security Guards",
       },
     ],
@@ -65,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "CISS Kanpur - Premier Security Services",
     description: "Elite security personnel and industrial surveillance in Kanpur.",
-    images: ["/og-image.jpg"],
+    images: ["/assets/header.jpg"],
   },
   robots: {
     index: true,
